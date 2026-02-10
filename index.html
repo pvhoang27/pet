@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeoMeo Pet Adventure - Nuôi Thú Ảo Premium</title>
+    <meta name="description"
+        content="Trò chơi nuôi thú ảo đỉnh cao với đồ họa tuyệt đẹp và trải nghiệm tương tác mượt mà.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header: Currency and Level -->
+        <header class="game-header">
+            <div class="stats-group">
+                <div class="stat-item" id="coin-display">
+                    <span class="icon">💰</span>
+                    <span class="value">0</span>
+                </div>
+                <div class="stat-item" id="level-display">
+                    <span class="label">LV.</span>
+                    <span class="value">1</span>
+                </div>
+            </div>
+            <div class="exp-bar-container">
+                <div class="exp-bar-fill" id="exp-fill" style="width: 0%"></div>
+            </div>
+        </header>
+
+        <!-- Main Pet Area -->
+        <main class="pet-section">
+            <div class="pet-environment">
+                <div class="floating-hearts" id="hearts-container"></div>
+                <div class="pet-container" id="pet-trigger">
+                    <svg id="main-pet" class="pet-sprite idle" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Body -->
+                        <ellipse cx="100" cy="120" rx="60" ry="50" fill="#FFB74D" />
+                        <!-- Head -->
+                        <circle cx="100" cy="70" r="45" fill="#FFB74D" />
+                        <!-- Ears -->
+                        <polygon points="65,40 85,60 55,75" fill="#FFB74D" />
+                        <polygon points="135,40 115,60 145,75" fill="#FFB74D" />
+                        <!-- Eyes -->
+                        <circle cx="85" cy="65" r="5" fill="#333" />
+                        <circle cx="115" cy="65" r="5" fill="#333" />
+                        <!-- Blush -->
+                        <circle cx="75" cy="75" r="4" fill="#FF8A80" opacity="0.6" />
+                        <circle cx="125" cy="75" r="4" fill="#FF8A80" opacity="0.6" />
+                        <!-- Mouth -->
+                        <path d="M 90 80 Q 100 90 110 80" stroke="#333" stroke-width="2" fill="none" />
+                        <!-- Tail -->
+                        <path d="M 160 120 Q 180 100 170 80" stroke="#FFB74D" stroke-width="15" stroke-linecap="round"
+                            fill="none" />
+                    </svg>
+                    <div class="pet-shadow"></div>
+                </div>
+            </div>
+
+            <div class="status-bars">
+                <div class="status-item">
+                    <div class="status-label">❤️ Hạnh phúc</div>
+                    <div class="bar-bg">
+                        <div class="bar-fill happy" id="happy-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">🍖 Đói bụng</div>
+                    <div class="bar-bg">
+                        <div class="bar-fill hunger" id="hunger-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">⚡ Năng lượng</div>
+                    <div class="bar-bg">
+                        <div class="bar-fill energy" id="energy-bar" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Actions Footer -->
+        <footer class="game-footer">
+            <button class="action-btn" id="feed-btn">
+                <span class="btn-icon">🍗</span>
+                <span class="btn-text">Cho ăn</span>
+                <span class="price">10 💰</span>
+            </button>
+            <button class="action-btn" id="play-btn">
+                <span class="btn-icon">🧶</span>
+                <span class="btn-text">Chơi đùa</span>
+            </button>
+            <button class="action-btn" id="sleep-btn">
+                <span class="btn-icon">💤</span>
+                <span class="btn-text">Đi ngủ</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Notification system -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
